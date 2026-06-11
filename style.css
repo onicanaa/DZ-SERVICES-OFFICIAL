@@ -1,0 +1,113 @@
+.btn-kembali {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: 1px solid #00e0ff;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    background: rgba(0, 224, 255, 0.1);
+    backdrop-filter: blur(5px);
+    transition: 0.3s ease;
+}
+
+.btn-kembali:hover {
+    background: #00e0ff;
+    color: #000;
+    box-shadow: 0 0 10px #00e0ff;
+}
+
+/* Container utama (biar posisi tombol absolute rapi) */
+.container-contact {
+    position: relative;
+}
+
+/* Tombol kembali */
+.btn-kembali {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 224, 255, 0.6);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    background: rgba(0, 224, 255, 0.08);
+    backdrop-filter: blur(6px);
+    transition: all 0.3s ease;
+}
+
+/* Hover efek */
+.btn-kembali:hover {
+    background: #00e0ff;
+    color: #001a2b;
+    box-shadow: 0 0 12px #00e0ff, 0 0 25px rgba(0, 224, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+/* Icon panah */
+.btn-kembali i {
+    font-size: 14px;
+}
+
+/* Responsive (HP) */
+@media (max-width: 768px) {
+    .btn-kembali {
+        top: 15px;
+        left: 15px;
+        padding: 8px 14px;
+        font-size: 12px;
+    }
+}
+
+.logo-neon {
+    width: 55px;   /* diperbesar dari 35px */
+    height: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+
+    /* Glow lebih kuat */
+    box-shadow: 
+        0 0 8px #00e0ff,
+        0 0 15px #00e0ff,
+        0 0 30px rgba(0, 224, 255, 0.8);
+
+    animation: neonPulse 2s infinite alternate;
+    transition: 0.3s ease;
+}
+
+/* Hover makin besar */
+.logo-neon:hover {
+    transform: scale(1.15);
+    box-shadow: 
+        0 0 15px #00e0ff,
+        0 0 30px #00e0ff,
+        0 0 60px rgba(0, 224, 255, 1);
+}
+
+/* Animasi nyala */
+@keyframes neonPulse {
+    from {
+        box-shadow: 
+            0 0 5px #00e0ff,
+            0 0 10px #00e0ff,
+            0 0 20px rgba(0, 224, 255, 0.6);
+    }
+    to {
+        box-shadow: 
+            0 0 12px #00e0ff,
+            0 0 25px #00e0ff,
+            0 0 45px rgba(0, 224, 255, 1);
+    }
+}
+
+.logo-neon {
+   margin-top: 8px;
+}

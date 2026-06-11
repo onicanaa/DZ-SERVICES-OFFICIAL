@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DZ SERVICES OFFICIAL - Service & Solutions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --sky: #0EA5E9;
+            --sky-dark: #0284C7;
+            --sky-light: #E0F2FE;
+            --navy: #0F172A;
+            --navy-mid: #1E293B;
+            --navy-soft: #334155;
+            --emerald: #10B981;
+            --white: #FFFFFF;
+            --gray-50: #F8FAFC;
+            --gray-100: #F1F5F9;
+            --gray-200: #E2E8F0;
+            --gray-500: #64748B;
+            --gray-700: #334155;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--gray-50);
+            color: var(--navy);
+            line-height: 1.6;
+        }
+
+        /* NAV */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .nav-logo-img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid var(--sky);
+            object-fit: cover;
+        }
+
+        .nav-logo-text {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--sky);
+            letter-spacing: 0.04em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.75);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--sky); }
+
+        .btn-wa {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--sky);
+            color: white;
+            text-decoration: none;
+            padding: 9px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.875rem;
+            transition: background 0.2s, transform 0.15s;
+        }
+
+        .btn-wa:hover { background: var(--sky-dark); transform: translateY(-1px); }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            background: var(--navy);
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('logo.jpeg');
+            background-size: contain;
+            background-position: center center;
+            background-repeat: no-repeat;
+            opacity: 0.35;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(14,165,233,0.15) 0%, rgba(15,23,42,0.6) 50%, rgba(15,23,42,0.9) 100%);
+        }
+
+        /* hero-dots removed */
+        .hero-dots { display: none; }
+
+        /* glowing orb */
+        .hero-orb {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(14,165,233,0.18) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 760px;
+            padding: 0 2rem;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(14,165,233,0.15);
+            border: 1px solid rgba(14,165,233,0.35);
+            color: var(--sky);
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--sky);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.5); }
+        }
+
+        .hero h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            color: white;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 span {
+            color: var(--sky);
+        }
+
+        .hero-sub {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        .hero-free {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--emerald);
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin: 1rem 0 2.5rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--sky);
+            color: white;
+            text-decoration: none;
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 20px rgba(14,165,233,0.35);
+        }
+
+        .btn-primary:hover {
+            background: var(--sky-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(14,165,233,0.45);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            text-decoration: none;
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            border: 2px solid rgba(255,255,255,0.3);
+            transition: background 0.2s, border-color 0.2s, transform 0.15s;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.6);
+            transform: translateY(-2px);
+        }
+
+        /* STATS BAR */
+        .stats-bar {
+            background: white;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .stats-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 1.5rem 0;
+            border-right: 1px solid var(--gray-200);
+        }
+
+        .stat-item:last-child { border-right: none; }
+
+        .stat-item:not(:first-child) { padding-left: 2rem; }
+
+        .stat-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: var(--sky-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--sky-dark);
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .stat-label {
+            font-size: 0.78rem;
+            color: var(--gray-500);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .stat-val {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: var(--navy);
+        }
+
+        /* SERVICES SECTION */
+        .section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-eyebrow {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--sky);
+            margin-bottom: 0.75rem;
+        }
+
+        .section-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(1.8rem, 4vw, 2.75rem);
+            font-weight: 800;
+            color: var(--navy);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .section-title span { color: var(--sky); }
+
+        .section-divider {
+            width: 48px;
+            height: 4px;
+            background: var(--sky);
+            border-radius: 2px;
+            margin: 0 auto 1rem;
+        }
+
+        .section-desc {
+            color: var(--gray-500);
+            max-width: 480px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
+
+        /* SERVICE CARDS */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .service-card {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: 14px;
+            padding: 1.5rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            transition: box-shadow 0.25s, transform 0.2s, border-color 0.25s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--sky);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            box-shadow: 0 8px 32px rgba(14,165,233,0.12);
+            transform: translateY(-3px);
+            border-color: rgba(14,165,233,0.3);
+        }
+
+        .service-card:hover::before { transform: scaleX(1); }
+
+        .service-card.wide { grid-column: span 2; }
+
+        .service-icon-wrap {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--sky-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--sky-dark);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            transition: background 0.25s, color 0.25s;
+        }
+
+        .service-card:hover .service-icon-wrap {
+            background: var(--sky);
+            color: white;
+        }
+
+        .service-name {
+            font-weight: 700;
+            color: var(--navy);
+            font-size: 0.95rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .service-sub {
+            font-size: 0.82rem;
+            color: var(--gray-500);
+            line-height: 1.5;
+        }
+
+        .services-cta {
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .btn-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--sky);
+            color: white;
+            text-decoration: none;
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+            box-shadow: 0 4px 18px rgba(14,165,233,0.3);
+        }
+
+        .btn-more:hover {
+            background: var(--sky-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(14,165,233,0.4);
+        }
+
+        .btn-more i { transition: transform 0.2s; }
+        .btn-more:hover i { transform: translateX(4px); }
+
+        /* BOOKING SECTION */
+        #booking-section {
+            background: var(--navy);
+            padding: 5rem 0;
+        }
+
+        .booking-inner {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            text-align: center;
+        }
+
+        .booking-inner .section-title { color: white; }
+        .booking-inner .section-eyebrow { color: var(--sky); }
+        .booking-inner .section-desc { color: rgba(255,255,255,0.55); }
+
+        .booking-card {
+            background: var(--navy-mid);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-top: 2.5rem;
+            text-align: left;
+        }
+
+        .form-group { margin-bottom: 1.25rem; }
+
+        .form-label {
+            display: block;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.03em;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            color: white;
+            padding: 11px 14px;
+            font-size: 0.925rem;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            border-color: var(--sky);
+            background: rgba(14,165,233,0.08);
+        }
+
+        .form-input::placeholder, .form-textarea::placeholder {
+            color: rgba(255,255,255,0.3);
+        }
+
+        .form-select option { background: var(--navy-mid); color: white; }
+        .form-textarea { resize: vertical; min-height: 100px; }
+
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--sky);
+            color: white;
+            border: none;
+            padding: 13px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: background 0.2s, transform 0.15s;
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-submit:hover { background: var(--sky-dark); transform: translateY(-1px); }
+
+        /* FOOTER */
+        footer {
+            background: #060d1b;
+            color: rgba(255,255,255,0.5);
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem 2rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            padding-bottom: 2.5rem;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand img {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 2px solid var(--sky);
+        }
+
+        .footer-brand-name {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 1rem;
+            color: white;
+        }
+
+        .footer-desc {
+            font-size: 0.875rem;
+            line-height: 1.75;
+            margin-bottom: 1rem;
+        }
+
+        .footer-tagline {
+            font-size: 0.78rem;
+            color: rgba(255,255,255,0.3);
+            font-style: italic;
+        }
+
+        .footer-heading {
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 1.25rem;
+            letter-spacing: 0.03em;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .footer-links li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.875rem;
+        }
+
+        .footer-links i { color: var(--sky); font-size: 0.9rem; width: 16px; }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover { color: var(--sky); }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+
+        .footer-bottom span { color: white; font-weight: 600; }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .stats-inner { grid-template-columns: 1fr; }
+            .stat-item { border-right: none; border-bottom: 1px solid var(--gray-200); }
+            .stat-item:last-child { border-bottom: none; }
+            .stat-item:not(:first-child) { padding-left: 0; }
+            .service-card.wide { grid-column: span 1; }
+            .form-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">
+                <img src="logo.jpeg" alt="DZ Services Logo" class="nav-logo-img">
+                <span class="nav-logo-text">DZ SERVICES OFFICIAL</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#layanan">Layanan</a></li>
+                <li><a href="kontak.html">Kontak</a></li>
+            </ul>
+            <a href="https://wa.me/628986600776" target="_blank" class="btn-wa">
+                <i class="fa-brands fa-whatsapp"></i> Hubungi Kami
+            </a>
+        </div>
+    </nav>
+
+   
+    <!-- STATS BAR -->
+    <div class="stats-bar">
+        <div class="stats-inner">
+            <div class="stat-item">
+                <div class="stat-icon"><i class="fa-solid fa-clock"></i></div>
+                <div>
+                    <div class="stat-val">24 Jam Online</div>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon"><i class="fa-solid fa-headset"></i></div>
+                <div>
+                    <div class="stat-val">Gratis 100%</div>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon"><i class="fa-solid fa-layer-group"></i></div>
+                <div>
+                    <div class="stat-val">Layanan</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LAYANAN -->
+    <section id="layanan">
+        <div class="section">
+            <div class="section-header">
+                <span class="section-eyebrow">Apa yang Kami Tawarkan</span>
+                <h2 class="section-title">Layanan <span>Kami</span></h2>
+                <p class="section-desc">Menerima berbagai macam kebutuhan jasa, penyewaan, serta solusi permasalahan Anda.</p>
+            </div>
+
+         <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon-wrap"><i class="fa-solid fa-car"></i></div>
+                    <div>
+                        <div class="service-name">Vehicle Sales, Purchases, and Rentals</div>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-wrap"><i class="fa-solid fa-building"></i></div>
+                    <div>
+                        <div class="service-name">Property Sales, Purchases, and Rentals</div>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-wrap"><i class="fa-solid fa-plug"></i></div>
+                    <div>
+                        <div class="service-name">Electronic Equipment Repair Services</div>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-wrap"><i class="fa-solid fa-microchip"></i></div>
+                    <div>
+                        <div class="service-name">Sales and Purchases of Electronic Spare Parts</div>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-wrap"><i class="fa-solid fa-handshake"></i></div>
+                    <div>
+                        <div class="service-name">Partner and Vendor Assistance Services</div>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-wrap"><i class="fa-solid fa-boxes-stacked"></i></div>
+                    <div>
+                        <div class="service-name">Consignment Sales and Purchase Services</div>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-wrap"><i class="fa-solid fa-id-card"></i></div>
+                    <div>
+                        <div class="service-name">Private Driver Services (Airport Transfers / Tourism Tour Guide in Bali)</div>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-wrap"><i class="fa-solid fa-file-invoice"></i></div>
+                    <div>
+                        <div class="service-name">Document Processing and Renewal Services (Visa, Passport and Any Documents)</div>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-wrap"><i class="fa-solid fa-calendar-check"></i></div>
+                    <div>
+                        <div class="service-name">Event Organizer Services (Based on Request)</div>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-wrap"><i class="fa-solid fa-scale-balanced"></i></div>
+                    <div>
+                        <div class="service-name">Legal Assistance and Court Representation Services</div>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-wrap"><i class="fa-solid fa-user-shield"></i></div>
+                    <div>
+                        <div class="service-name">Self-Defense Training Services (Daily / Per Session)</div>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-wrap"><i class="fa-solid fa-users-gear"></i></div>
+                    <div>
+                        <div class="service-name">Workforce and Job Placement Services</div>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon-wrap"><i class="fa-solid fa-hands-helping"></i></div>
+                    <div>
+                        <div class="service-name">Emergency Assistance and Urgent Support Services</div>
+                    </div>
+                </div>
+
+                <div class="service-card wide">
+                    <div class="service-icon-wrap"><i class="fa-solid fa-ellipsis"></i></div>
+                    <div>
+                        <div class="service-name">And related services (Please contact us via WhatsApp)</div>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand">
+                    <img src="logo.jpeg" alt="DZ Services">
+                    <span class="footer-brand-name">DZ SERVICES OFFICIAL</span>
+                </div>
+                <p class="footer-desc">Service &amp; Solutions Komitmen kami menyediakan solusi komprehensif 24 jam online untuk mempermudah segala urusan Anda.</p>
+                <p class="footer-tagline">ZIDANE DZ STORE OFFICIAL</p>
+            </div>
+            <div>
+                <div class="footer-heading">Layanan Kontak Resmi</div>
+                <ul class="footer-links">
+                    <li><i class="fa-solid fa-phone"></i> +62 898-6600-776</li>
+                    <li><i class="fa-solid fa-phone"></i> +62 878-8775-4586</li>
+                    <li>
+                        <i class="fa-solid fa-link"></i>
+                        <a href="https://tr.ee/thRDf8" target="_blank">tr.ee/thRDf8</a>
+                    </li>
+                </ul>
+            </div>
+            <div>
+                <div class="footer-heading">Media Sosial</div>
+                <ul class="footer-links">
+                    <li>
+                        <i class="fa-brands fa-instagram"></i>
+                        <a href="https://instagram.com/DZ_Services.Official" target="_blank">@DZ_Services.Official</a>
+                    </li>
+                    <li><i class="fa-solid fa-headset"></i> 24 Jam Online Services</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 <span>DZ SERVICES OFFICIAL</span>. All Rights Reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
